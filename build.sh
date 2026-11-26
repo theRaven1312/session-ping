@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Builds ClaudePing.app next to this script. The app must stay in this folder
+# Builds SessionPing.app next to this script. The app must stay in this folder
 # (it reads ping.conf and runs ping.sh from here).
 #
 #   ./build.sh               build the app
 #   ./build.sh --login-item  build it and open it at login
 set -e
 DIR="${0:A:h}"
-APP="$DIR/ClaudePing.app"
+APP="$DIR/SessionPing.app"
 LOGIN_ITEM=""
 [[ "$1" == "--login-item" ]] && LOGIN_ITEM=1
 
@@ -17,15 +17,15 @@ if [[ ! -f "$DIR/ping.conf" ]]; then
 fi
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-swiftc -O -swift-version 5 "$DIR/ClaudePing.swift" -o "$APP/Contents/MacOS/ClaudePing"
+swiftc -O -swift-version 5 "$DIR/SessionPing.swift" -o "$APP/Contents/MacOS/SessionPing"
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Claude Ping</string>
-  <key>CFBundleExecutable</key><string>ClaudePing</string>
-  <key>CFBundleIdentifier</key><string>local.claude-ping</string>
+  <key>CFBundleName</key><string>Session Ping</string>
+  <key>CFBundleExecutable</key><string>SessionPing</string>
+  <key>CFBundleIdentifier</key><string>local.session-ping</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
@@ -35,12 +35,13 @@ cat > "$APP/Contents/Info.plist" <<EOF
 EOF
 echo "Built $APP"
 
-# Open at login, only with --login-item. Replaces any older ClaudePing login item
+# Open at login, only with --login-item. Replaces any older SessionPing login item
 # (e.g. from a previous folder), so rebuilding after moving the folder fixes it too.
+# Also removes one left from before the rename (ClaudePing).
 if [[ -n "$LOGIN_ITEM" ]]; then
   if osascript >/dev/null <<OSA
 tell application "System Events"
-  delete (every login item whose name is "ClaudePing")
+  delete (every login item whose name is "SessionPing" or name is "ClaudePing")
   make login item at end with properties {path:"$APP", hidden:false}
 end tell
 OSA

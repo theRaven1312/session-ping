@@ -1,4 +1,4 @@
-# Claude Ping settings. build.sh copies this to ping.conf on the first build;
+# Session Ping settings. build.sh copies this to ping.conf on the first build;
 # edit ping.conf, then click "Reload settings" in the menu bar app.
 # (MODEL, EFFORT and PROMPT are read on every ping anyway.)
 

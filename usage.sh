@@ -31,7 +31,7 @@ fetch() {
   fi
   # The token goes in on stdin, so it never shows up in the process list.
   printf 'Authorization: Bearer %s\n' "$token" | curl -sS --max-time 15 -o "$body" -w '%{http_code}' \
-    -H @- -H "anthropic-beta: oauth-2025-04-20" -H "User-Agent: claude-ping" "$URL"
+    -H @- -H "anthropic-beta: oauth-2025-04-20" -H "User-Agent: session-ping" "$URL"
 }
 
 code=$(fetch) || exit $?

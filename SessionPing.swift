@@ -1,4 +1,4 @@
-// Claude Ping: a menu bar app that runs ping.sh at the TIMES in ping.conf,
+// Session Ping: a menu bar app that runs ping.sh at the TIMES in ping.conf,
 // with a "Ping now" button. Pings only while the app is running; quit it to stop.
 import Cocoa
 import IOKit.pwr_mgt
@@ -73,7 +73,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         menu.addItem(withTitle: "Edit settings…", action: #selector(editSettings), keyEquivalent: ",")
         menu.addItem(withTitle: "Reload settings", action: #selector(reloadSettings), keyEquivalent: "r")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Claude Ping", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Session Ping", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
 
         reloadSettings()
@@ -132,7 +132,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         completionHandler([.banner, .sound])
     }
 
-    // Posts a macOS notification. If notifications for Claude Ping aren't allowed,
+    // Posts a macOS notification. If notifications for Session Ping aren't allowed,
     // falls back to AppleScript's (shown as coming from Script Editor).
     func notify(_ title: String, _ body: String) {
         let center = UNUserNotificationCenter.current()
@@ -227,7 +227,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     func didWake() {
         // Asks macOS to stay up 3 minutes. Honoured after a full wake; in a dark wake on
         // battery macOS may still sleep sooner, which is why we act immediately below.
-        let id = stayAwake("Claude Ping: checking for a due ping after wake")
+        let id = stayAwake("Session Ping: checking for a due ping after wake")
         DispatchQueue.main.asyncAfter(deadline: .now() + 180) { IOPMAssertionRelease(id) }
         if failedReason != nil { retryAt = Date() }
         tick()
@@ -253,7 +253,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     }
 
     func setIcon(_ symbol: String) {
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Claude Ping")
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Session Ping")
         image?.isTemplate = true
         statusItem.button?.image = image
     }
@@ -317,7 +317,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         guard reason != "manual" else { return }
         failStreak += 1
         if failStreak == 3 {
-            notify("Claude Ping: pings keep failing",
+            notify("Session Ping: pings keep failing",
                    "3 tries in a row failed (\(reason)). Still retrying. Open the log from the menu bar for the error.")
         }
         let base = reason.hasSuffix(", after failure") ? reason : reason + ", after failure"
@@ -528,7 +528,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     // Runs usage.sh (sends no message) and reads five_hour.resets_at.
     // Calls back on the main thread.
     func checkWindow(_ done: @escaping (Window) -> Void) {
-        let awake = stayAwake("Claude Ping: checking the usage window")
+        let awake = stayAwake("Session Ping: checking the usage window")
         checks += 1
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/zsh")
@@ -657,7 +657,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         running = true
         setIcon("hourglass")
         lastItem.title = "Pinging…"
-        let awake = stayAwake("Claude Ping: sending a ping")
+        let awake = stayAwake("Session Ping: sending a ping")
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/zsh")

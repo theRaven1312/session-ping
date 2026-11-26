@@ -1,7 +1,8 @@
-# Claude Ping
+# Session Ping
 
-A small macOS menu bar app that starts your Claude 5-hour usage windows on a
-schedule, so a fresh window is already running when you sit down to work.
+A small macOS menu bar app that starts your Claude Code usage sessions (the
+5-hour windows) on a schedule, so a fresh session is already running when you
+sit down to work.
 
 At each time you set, it sends one tiny message ("hi" to Haiku, low effort)
 through the Claude Code CLI. If a window is still running, it waits for that
@@ -42,14 +43,14 @@ the log and edit the settings.
 ## Install
 
 ```bash
-git clone https://github.com/<you>/claude-ping.git
-cd claude-ping
+git clone https://github.com/theRaven1312/session-ping.git
+cd session-ping
 ./build.sh --login-item
-open ClaudePing.app
+open SessionPing.app
 ```
 
 `--login-item` also opens the app at login; leave it out if you don't want that.
-The app runs the scripts in its own folder, so keep `ClaudePing.app` where it was
+The app runs the scripts in its own folder, so keep `SessionPing.app` where it was
 built. If you move the folder, run `./build.sh` again.
 
 The first build creates `ping.conf` from `ping.conf.example`. Edit it from the
@@ -99,17 +100,17 @@ sudo pmset repeat wakeorpoweron MTWRFSU 05:00:00
 
 | File | What it is |
 |---|---|
-| `ClaudePing.swift` | The menu bar app |
+| `SessionPing.swift` | The menu bar app |
 | `ping.sh` | Sends one ping and appends it to `ping.log`; you can run it by hand |
 | `usage.sh` | Prints the current window as JSON (used with `USAGE_CHECK="on"`) |
 | `find-claude.sh` | Finds the `claude` CLI for both scripts |
-| `build.sh` | Builds `ClaudePing.app` |
+| `build.sh` | Builds `SessionPing.app` |
 | `ping.conf.example` | Default settings |
 | `ping.log` | Every ping, its reply, and the app's decisions (not committed) |
 
 ## Stopping it
 
-Quit from the menu. To stop it opening at login, remove **ClaudePing** under
+Quit from the menu. To stop it opening at login, remove **SessionPing** under
 System Settings > General > Login Items.
 
 ## License
