@@ -1,0 +1,31 @@
+# Claude Ping settings. build.sh copies this to ping.conf on the first build;
+# edit ping.conf, then click "Reload settings" in the menu bar app.
+# (MODEL, EFFORT and PROMPT are read on every ping anyway.)
+
+# Local times (HH:MM, 24-hour), space separated. 5 hours apart chains the
+# 5-hour usage windows back to back.
+TIMES="05:00 10:00 15:00 20:00"
+
+# Model alias or full id: haiku, sonnet, opus, ...
+MODEL="haiku"
+
+# low, medium, high, xhigh, max
+EFFORT="low"
+
+# What to send. Keep it tiny.
+PROMPT="hi"
+
+# If a 5-hour window is still running when a ping is due, the ping waits until
+# the window ends, plus MARGIN_MINUTES.
+#
+# "off": the app works out windows from its own pings (ping.log). It can't see
+#   windows you start yourself in Claude, so a ping may land inside one of those.
+# "on": before each ping it also asks claude.ai when the current window ends
+#   (usage.sh; sends no message). This reads your Claude Code sign-in from the
+#   macOS Keychain and uses an endpoint Anthropic doesn't document, which may
+#   change. If the check fails, the app falls back to its own record.
+USAGE_CHECK="off"
+MARGIN_MINUTES="2"
+
+# Path to the Claude Code CLI, if it isn't found on its own.
+# CLAUDE_BIN="/opt/homebrew/bin/claude"

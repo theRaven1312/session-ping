@@ -1,0 +1,9 @@
+# Built app
+ClaudePing.app/
+
+# Your own settings and history
+ping.conf
+ping.log
+.find-claude.err
+
+.DS_Store
